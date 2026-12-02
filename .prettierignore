@@ -1,0 +1,7 @@
+# Generated or third-party files
+pnpm-lock.yaml
+next-env.d.ts
+
+# Source documents and raw photos are not code
+docs/
+assets-raw/
