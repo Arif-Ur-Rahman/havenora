@@ -42,3 +42,6 @@ next-env.d.ts
 
 # original photo downloads (file names contain the street address; never commit)
 /assets-raw/
+
+# internal project documents (prospectus, development plan); repo is public
+/docs/

@@ -2,7 +2,8 @@
 
 Website for Havenora, a short-stay home in Mambourin, VIC. Phase 1 is a static
 Next.js site that presents the property and links guests to the booking
-platforms. See `docs/` for the prospectus and development plan.
+platforms. The prospectus and development plan live in `docs/`, which is
+kept out of git because this repository is public.
 
 ## Commands
 
