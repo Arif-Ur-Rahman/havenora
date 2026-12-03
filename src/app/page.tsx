@@ -5,7 +5,7 @@ import { BookingCards } from "@/components/BookingCards";
 import { Hero } from "@/components/Hero";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SectionHeading } from "@/components/SectionHeading";
-import { featuredPhotos, heroPhoto } from "@/content/photos";
+import { featuredPhotos, gallery, heroPhoto } from "@/content/photos";
 import { property } from "@/content/property";
 import { formatList } from "@/lib/format";
 
@@ -55,12 +55,14 @@ export default function HomePage() {
             eyebrow="Inside"
             title="Take a look around"
           />
-          <Link
-            href="/the-home"
-            className="text-sm font-semibold text-timber hover:text-timber-dark"
-          >
-            Walk through the home <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-timber">
+            <Link href="/gallery" className="hover:text-timber-dark">
+              See all {gallery.length} photos <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/the-home" className="hover:text-timber-dark">
+              Walk through the home <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
         <div className="mt-10">
           <PhotoMosaic photos={preview} />
