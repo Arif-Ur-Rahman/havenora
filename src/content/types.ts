@@ -28,6 +28,11 @@ export interface Location {
   postcode: string;
   /** Wider area, for copy such as "in Melbourne's west". */
   region: string;
+  /**
+   * Where the Location page map is centred: the middle of the suburb, rounded
+   * to two decimal places. Never the home's own position.
+   */
+  mapCentre: { latitude: number; longitude: number };
 }
 
 export interface Highlight {

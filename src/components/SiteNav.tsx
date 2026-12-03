@@ -27,7 +27,10 @@ export function SiteNav() {
 
   return (
     <>
-      <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+      <nav
+        aria-label="Main"
+        className="hidden items-center gap-6 md:flex lg:gap-8"
+      >
         {navLinks.map((link) => (
           <Link
             key={link.href}

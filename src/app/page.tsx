@@ -1,13 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AtAGlance } from "@/components/AtAGlance";
 import { BookingCards } from "@/components/BookingCards";
 import { Hero } from "@/components/Hero";
+import { JsonLd } from "@/components/JsonLd";
+import { NearbyList } from "@/components/NearbyList";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SectionHeading } from "@/components/SectionHeading";
 import { featuredPhotos, gallery, heroPhoto } from "@/content/photos";
 import { property } from "@/content/property";
 import { formatList } from "@/lib/format";
+import { pageMetadata, vacationRentalJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  description: property.summary,
+  path: "/",
+  photo: heroPhoto,
+});
 
 export default function HomePage() {
   const { location } = property;
@@ -18,6 +28,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={vacationRentalJsonLd()} />
       <Hero />
 
       <section
@@ -88,25 +99,21 @@ export default function HomePage() {
         className="page-container py-20 sm:py-28"
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <SectionHeading
-            id="location-title"
-            eyebrow="Location"
-            title={`In ${location.suburb}, ${location.region}`}
-            intro="We share the exact address with guests once they have booked. Travel times are approximate."
-          />
-          <ul className="divide-y divide-line border-y border-line">
-            {property.nearby.map((place) => (
-              <li
-                key={place.name}
-                className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <span className="font-medium">{place.name}</span>
-                <span className="text-sm text-muted sm:text-right">
-                  {place.travelTime}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <SectionHeading
+              id="location-title"
+              eyebrow="Location"
+              title={`In ${location.suburb}, ${location.region}`}
+              intro="We share the exact address with guests once they have booked. Travel times are approximate."
+            />
+            <Link
+              href="/location"
+              className="mt-6 inline-block text-sm font-semibold text-timber hover:text-timber-dark"
+            >
+              See the map and what is nearby <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <NearbyList />
         </div>
       </section>
     </>
