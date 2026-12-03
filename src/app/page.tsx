@@ -1,69 +1,112 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { AtAGlance } from "@/components/AtAGlance";
+import { BookingCards } from "@/components/BookingCards";
+import { Hero } from "@/components/Hero";
+import { PhotoMosaic } from "@/components/PhotoMosaic";
+import { SectionHeading } from "@/components/SectionHeading";
+import { featuredPhotos, heroPhoto } from "@/content/photos";
+import { property } from "@/content/property";
+import { formatList } from "@/lib/format";
+
+export default function HomePage() {
+  const { location } = property;
+  const preview = featuredPhotos.filter((photo) => photo !== heroPhoto);
+  const platforms = formatList(
+    property.bookingPlatforms.map((platform) => platform.name),
+  );
+
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image
-          className="h-5 w-[100px] dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Hero />
+
+      <section
+        aria-labelledby="highlights-title"
+        className="page-container py-16 sm:py-24"
+      >
+        <AtAGlance />
+        <SectionHeading
+          id="highlights-title"
+          eyebrow="Highlights"
+          title="Space to spread out, with the comforts of home"
+          className="mt-20 sm:mt-28"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {property.highlights.map((highlight) => (
+            <li key={highlight.title} className="border-t border-line pt-6">
+              <h3 className="font-serif text-xl font-semibold">
+                {highlight.title}
+              </h3>
+              <p className="mt-2 leading-relaxed text-muted">
+                {highlight.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        aria-labelledby="photos-title"
+        className="page-container pb-20 sm:pb-28"
+      >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            id="photos-title"
+            eyebrow="Inside"
+            title="Take a look around"
+          />
+          <Link
+            href="/the-home"
+            className="text-sm font-semibold text-timber hover:text-timber-dark"
           >
-            <Image
-              className="h-[14px] w-4 dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Walk through the home <span aria-hidden="true">→</span>
+          </Link>
         </div>
-      </main>
-    </div>
+        <div className="mt-10">
+          <PhotoMosaic photos={preview} />
+        </div>
+      </section>
+
+      <section aria-labelledby="book-title" className="bg-sand py-20 sm:py-28">
+        <div className="page-container">
+          <SectionHeading
+            id="book-title"
+            eyebrow="Book your stay"
+            title="Book on the platform you prefer"
+            intro={`${property.name} is listed on ${platforms}. Each one shows its own prices and availability for your dates.`}
+          />
+          <div className="mt-10">
+            <BookingCards />
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="location-title"
+        className="page-container py-20 sm:py-28"
+      >
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <SectionHeading
+            id="location-title"
+            eyebrow="Location"
+            title={`In ${location.suburb}, ${location.region}`}
+            intro="We share the exact address with guests once they have booked. Travel times are approximate."
+          />
+          <ul className="divide-y divide-line border-y border-line">
+            {property.nearby.map((place) => (
+              <li
+                key={place.name}
+                className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <span className="font-medium">{place.name}</span>
+                <span className="text-sm text-muted sm:text-right">
+                  {place.travelTime}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

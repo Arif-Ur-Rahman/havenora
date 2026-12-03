@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Havenora theme. The colours come from the house itself: warm white render,
+ * charcoal roof and window frames, timber red-brown accents and soft greenery.
+ * Every text colour meets WCAG AA (4.5:1) on canvas, sand and white; the
+ * ratios below are against canvas.
+ */
+@theme {
+  --color-canvas: #faf7f2; /* page background */
+  --color-sand: #f3ece1; /* panels and cards */
+  --color-line: #e5dccd; /* borders and dividers */
+  --color-ink: #2b2d31; /* text, 12.9:1 */
+  --color-muted: #5c5f66; /* secondary text, 6.0:1 */
+  --color-timber: #9a4a2a; /* accents and buttons, 5.8:1 */
+  --color-timber-dark: #7f3a1f; /* button hover, 7.8:1 */
+  --color-sage: #6b8a5a; /* decoration only: 3.6:1 is too light for text */
+  --color-sage-dark: #4f6b42; /* green text and icons, 5.6:1 */
 }
 
+/* Fonts are loaded with next/font in layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-crimson-pro), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-timber);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The page width and side padding shared by every section. */
+@utility page-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Small letter-spaced label above a heading. Set the colour where it is used. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
