@@ -14,7 +14,18 @@ pnpm build         # production build
 pnpm lint          # ESLint
 pnpm format        # format every file with Prettier
 pnpm format:check  # check formatting without writing
+pnpm photos        # rebuild src/assets/photos from assets-raw/photos
 ```
+
+## Content
+
+- `src/content/property.ts` holds every property fact the pages show. Details
+  still to come from the owner are `null`.
+- `src/content/photos.ts` lists the photos with their area and alt text.
+- To update the photos, unzip the originals into `assets-raw/photos/`, adjust
+  the list in `scripts/process-photos.mjs` if needed, and run `pnpm photos`.
+  It renames each photo, removes its metadata, paints out the house number and
+  caps the size at 2400 px.
 
 ## Rules
 
