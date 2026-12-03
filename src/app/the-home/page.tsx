@@ -7,12 +7,16 @@ import { CheckIcon } from "@/components/CheckIcon";
 import { PageHeader } from "@/components/PageHeader";
 import { RoomPhotos } from "@/components/RoomPhotos";
 import { SectionHeading } from "@/components/SectionHeading";
+import { photos } from "@/content/photos";
 import { property } from "@/content/property";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Home",
   description: `Room by room through ${property.name} in ${property.location.suburb}: sleeping arrangements for ${property.guests} guests and the full list of amenities.`,
-};
+  path: "/the-home",
+  photo: photos["kitchen-01"],
+});
 
 export default function TheHomePage() {
   return (

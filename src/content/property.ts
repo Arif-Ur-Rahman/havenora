@@ -36,6 +36,9 @@ export const property: Property = {
     state: "VIC",
     postcode: "3024",
     region: "Melbourne's west",
+    // The middle of the suburb, not the home. Never put the home's own
+    // coordinates here: the map is public.
+    mapCentre: { latitude: -37.9, longitude: 144.56 },
   },
 
   highlights: [

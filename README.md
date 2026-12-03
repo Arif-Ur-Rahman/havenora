@@ -27,6 +27,20 @@ pnpm photos        # rebuild src/assets/photos from assets-raw/photos
   It renames each photo, removes its metadata, paints out the house number and
   caps the size at 2400 px.
 
+## Settings
+
+Set these in the host's environment variables. Both are optional.
+
+- `SITE_URL`: the main address once the domain is connected, for example
+  `https://havenora.com.au`. Until it is set, search engines are kept out
+  (`robots.txt` blocks them and every page is marked `noindex`), and links in
+  metadata use Vercel's production address.
+- `NEXT_PUBLIC_GA_ID`: the Google Analytics 4 measurement ID (`G-...`). Set it
+  for production only, so previews are not counted. Without it no analytics
+  code loads. Every booking link sends a `booking_click` event with a
+  `booking_platform` parameter; register that parameter as an event-scoped
+  custom dimension in GA4 to report on it.
+
 ## Rules
 
 - **Suburb only.** The street address never goes in the repository: not in

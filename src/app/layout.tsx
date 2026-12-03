@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Crimson_Pro, Inter } from "next/font/google";
 
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { StickyBookBar } from "@/components/StickyBookBar";
 import { property } from "@/content/property";
+import { allowIndexing, defaultTitle, siteUrl, titleTemplate } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -20,14 +22,15 @@ const crimsonPro = Crimson_Pro({
   subsets: ["latin"],
 });
 
-const { name, location, guests, summary } = property;
+const { location, guests, summary } = property;
 
+// Each page adds its own description, canonical address and link preview
+// with pageMetadata() from lib/seo.ts.
 export const metadata: Metadata = {
-  title: {
-    default: `${name} | Short-stay home in ${location.suburb}, ${location.state}`,
-    template: `%s | ${name}`,
-  },
+  metadataBase: siteUrl,
+  title: { default: defaultTitle, template: titleTemplate },
   description: summary,
+  robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <StickyBookBar
           summary={`Sleeps ${guests} · ${location.suburb}, ${location.state}`}
         />
+        <Analytics />
       </body>
     </html>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { property } from "@/content/property";
 
-import { bookHref, navLinks } from "./navigation";
+import { bookHref, navLinks, privacyHref } from "./navigation";
 import { Wordmark } from "./Wordmark";
 
 export function Footer() {
@@ -113,7 +113,15 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="page-container flex flex-col gap-2 py-6 text-xs text-canvas/60 sm:flex-row sm:justify-between">
-          <p>© {property.name}</p>
+          <p>
+            © {property.name}
+            <span aria-hidden="true" className="mx-2">
+              ·
+            </span>
+            <Link href={privacyHref} className="hover:underline">
+              Privacy
+            </Link>
+          </p>
           <p>Prices and availability are set by each booking platform.</p>
         </div>
       </div>

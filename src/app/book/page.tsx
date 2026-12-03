@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 
 import { BookingCards } from "@/components/BookingCards";
+import { InfoList } from "@/components/InfoList";
 import { PageHeader } from "@/components/PageHeader";
+import { bookHref } from "@/components/navigation";
+import { photos } from "@/content/photos";
 import { property } from "@/content/property";
 import { formatList } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
 
 const platforms = formatList(
   property.bookingPlatforms.map((platform) => platform.name),
 );
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book your stay",
   description: `Book ${property.name} in ${property.location.suburb} on ${platforms}. Each platform shows its own prices and availability.`,
-};
+  path: bookHref,
+  photo: photos["bedroom-01"],
+});
 
 const notes = [
   {
@@ -55,14 +61,9 @@ export default function BookPage() {
         >
           Before you book
         </h2>
-        <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-          {notes.map((note) => (
-            <div key={note.term} className="border-t border-line pt-5">
-              <dt className="font-medium">{note.term}</dt>
-              <dd className="mt-2 leading-relaxed text-muted">{note.detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-6">
+          <InfoList items={notes} />
+        </div>
       </section>
     </>
   );
