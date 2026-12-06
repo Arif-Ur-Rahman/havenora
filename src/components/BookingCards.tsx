@@ -13,11 +13,13 @@ export function BookingCards({
   const Heading = headingLevel;
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    // Up to three cards a row. A shorter last row is centred, so any number
+    // of platforms lines up.
+    <ul className="flex flex-wrap justify-center gap-4">
       {property.bookingPlatforms.map((platform) => (
         <li
           key={platform.id}
-          className="flex flex-col rounded-2xl border border-line bg-white p-6"
+          className="flex w-full flex-col rounded-2xl border border-line bg-white p-6 sm:w-[calc((100%_-_1rem)/2)] lg:w-[calc((100%_-_2rem)/3)]"
         >
           <Heading className="font-serif text-2xl font-semibold">
             {platform.name}
