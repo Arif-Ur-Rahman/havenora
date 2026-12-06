@@ -242,13 +242,34 @@ export const property: Property = {
     {
       id: "madecomfy",
       name: "MadeComfy",
-      url: null,
+      url: "https://book.madecomfy.com.au/properties/6a98b21c105c5-spacious-4-bed-retreat-with-2-living-areas/",
       benefit:
         "Free cancellation up to 48 hours before check-in (conditions apply)",
     },
-    { id: "airbnb", name: "Airbnb", url: null, benefit: null },
-    { id: "vrbo", name: "Vrbo", url: null, benefit: null },
-    { id: "booking", name: "Booking.com", url: null, benefit: null },
+    {
+      id: "airbnb",
+      name: "Airbnb",
+      url: "https://www.airbnb.com.au/rooms/1801943090926587204",
+      benefit: null,
+    },
+    {
+      id: "vrbo",
+      name: "Vrbo",
+      url: "https://www.vrbo.com/20335653ha",
+      benefit: null,
+    },
+    {
+      id: "booking",
+      name: "Booking.com",
+      url: "https://www.booking.com/hotel/au/spacious-4-bedroom-retreat-2-living-areas.html",
+      benefit: null,
+    },
+    {
+      id: "belvilla",
+      name: "Belvilla",
+      url: "https://www.belvilla.com/100209806/",
+      benefit: null,
+    },
   ],
 
   // Avalon and the CBD come from the prospectus. The other times are
@@ -307,7 +328,7 @@ export const property: Property = {
     {
       question: "How do I book?",
       answer:
-        "Choose MadeComfy, Airbnb, Vrbo or Booking.com on our Book page. The platform you choose handles availability, prices and payment.",
+        "Choose MadeComfy, Airbnb, Vrbo, Booking.com or Belvilla on our Book page. The platform you choose handles availability, prices and payment.",
     },
     {
       question: "Why are there no prices on this site?",

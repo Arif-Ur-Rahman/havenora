@@ -69,7 +69,8 @@ export interface AmenityGroup {
   items: string[];
 }
 
-export type BookingPlatformId = "madecomfy" | "airbnb" | "vrbo" | "booking";
+export type BookingPlatformId =
+  "madecomfy" | "airbnb" | "vrbo" | "booking" | "belvilla";
 
 export interface BookingPlatform {
   id: BookingPlatformId;
