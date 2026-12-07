@@ -123,6 +123,7 @@ export function vacationRentalJsonLd() {
           typeOfBed: space.bed,
         })),
     },
+    ...(contact.email && { email: contact.email }),
     ...(sameAs.length > 0 && { sameAs }),
   };
 }

@@ -8,7 +8,7 @@ import { formatList } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
 /** Change this whenever the policy below changes. */
-const lastUpdated = "3 December 2026";
+const lastUpdated = "7 December 2026";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
@@ -82,13 +82,14 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section aria-labelledby="email">
-            <h2 id="email" className="font-serif text-2xl font-semibold">
-              Email
+          <section aria-labelledby="messages">
+            <h2 id="messages" className="font-serif text-2xl font-semibold">
+              Email and WhatsApp
             </h2>
             <p className="mt-3 text-muted">
-              If you email us, we use your email address and message only to
-              reply to you.
+              If you email us or message us on WhatsApp, we use your contact
+              details and message only to reply to you. WhatsApp handles
+              messages sent through it under its own privacy policy.
             </p>
           </section>
 
