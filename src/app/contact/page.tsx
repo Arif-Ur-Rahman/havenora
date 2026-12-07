@@ -4,17 +4,18 @@ import { BookingBand } from "@/components/BookingBand";
 import { PageHeader } from "@/components/PageHeader";
 import { photos } from "@/content/photos";
 import { property } from "@/content/property";
+import { whatsappUrl } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: `Email ${property.name} or find us on Facebook and Instagram. Questions about the home in ${property.location.suburb} are welcome before you book.`,
+  description: `Email or message ${property.name} on WhatsApp, or find us on Facebook and Instagram. Questions about the home in ${property.location.suburb} are welcome before you book.`,
   path: "/contact",
   photo: photos["kitchen-03"],
 });
 
 export default function ContactPage() {
-  const { email, facebook, instagram } = property.contact;
+  const { email, whatsapp, facebook, instagram } = property.contact;
   const channels = [
     {
       name: "Email",
@@ -22,6 +23,13 @@ export default function ContactPage() {
       href: email ? `mailto:${email}` : null,
       label: email,
       external: false,
+    },
+    {
+      name: "WhatsApp",
+      text: "Send us a message about the home before you book.",
+      href: whatsapp ? whatsappUrl(whatsapp) : null,
+      label: whatsapp,
+      external: true,
     },
     {
       name: "Facebook",
@@ -44,11 +52,11 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"
-        intro="Have a question about the home before you book? Send us an email. If you have already booked, please message us through the platform you booked with, so your booking details are on hand."
+        intro="Have a question about the home before you book? Send us an email or a WhatsApp message. If you have already booked, please message us through the platform you booked with, so your booking details are on hand."
       />
 
       <section aria-label="Ways to contact us" className="page-container">
-        <ul className="grid gap-4 sm:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {channels.map((channel) => (
             <li
               key={channel.name}

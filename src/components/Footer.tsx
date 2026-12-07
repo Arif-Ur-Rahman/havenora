@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { property } from "@/content/property";
+import { whatsappUrl } from "@/lib/format";
 
 import { bookHref, navLinks, privacyHref } from "./navigation";
 import { Wordmark } from "./Wordmark";
@@ -12,7 +13,8 @@ export function Footer() {
     { label: "Facebook", href: contact.facebook },
     { label: "Instagram", href: contact.instagram },
   ].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
-  const hasContact = Boolean(contact.email) || socials.length > 0;
+  const hasContact =
+    Boolean(contact.email || contact.whatsapp) || socials.length > 0;
 
   return (
     // The bottom padding on phones keeps the footer clear of the booking bar.
@@ -90,6 +92,19 @@ export function Footer() {
                     className="hover:underline"
                   >
                     {contact.email}
+                  </a>
+                </li>
+              )}
+              {contact.whatsapp && (
+                <li>
+                  <a
+                    href={whatsappUrl(contact.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    {contact.whatsapp} on WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               )}

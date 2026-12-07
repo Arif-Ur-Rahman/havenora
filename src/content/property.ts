@@ -367,8 +367,9 @@ export const property: Property = {
   ],
 
   contact: {
-    email: null,
-    facebook: null,
+    email: "bookhavenora@gmail.com",
+    whatsapp: "+61 433 314 875",
+    facebook: "https://www.facebook.com/profile.php?id=61596846232886",
     instagram: null,
   },
 

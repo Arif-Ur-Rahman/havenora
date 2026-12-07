@@ -113,6 +113,8 @@ export interface Faq {
 
 export interface Contact {
   email: string | null;
+  /** WhatsApp number in international form, for example "+61 400 000 000". */
+  whatsapp: string | null;
   facebook: string | null;
   instagram: string | null;
 }
