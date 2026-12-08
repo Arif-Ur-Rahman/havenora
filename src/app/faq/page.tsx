@@ -8,6 +8,7 @@ import { InfoList, type InfoItem } from "@/components/InfoList";
 import { PageHeader } from "@/components/PageHeader";
 import { photos } from "@/content/photos";
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,6 +27,9 @@ function rule(term: string, value: string | null): InfoItem {
 
 export default function FaqPage() {
   const { houseRules } = property;
+  const faqs = property.faqs.map((faq) =>
+    directBooking && faq.whenDirectBooking ? faq.whenDirectBooking : faq,
+  );
   const rules = [
     rule("Check-in", houseRules.checkIn),
     rule("Check-out", houseRules.checkOut),
@@ -76,7 +80,7 @@ export default function FaqPage() {
           Questions and answers
         </h2>
         <div className="mt-6">
-          <FaqAccordion faqs={property.faqs} />
+          <FaqAccordion faqs={faqs} />
         </div>
         <p className="mt-8 text-muted">
           Still have a question?{" "}

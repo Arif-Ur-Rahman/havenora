@@ -5,3 +5,9 @@ next-env.d.ts
 # Source documents and raw photos are not code
 docs/
 assets-raw/
+
+# Python virtualenv and caches of the booking API
+backend/.venv/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/

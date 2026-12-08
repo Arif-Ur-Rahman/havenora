@@ -45,3 +45,10 @@ next-env.d.ts
 
 # internal project documents (prospectus, development plan); repo is public
 /docs/
+
+# booking API (Python)
+/backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

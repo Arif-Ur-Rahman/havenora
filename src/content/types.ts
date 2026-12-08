@@ -109,6 +109,12 @@ export interface HouseRules {
 export interface Faq {
   question: string;
   answer: string;
+  /**
+   * Shown instead when guests can book on this site (see directBooking in
+   * lib/booking/config.ts), for answers that are only true while the site
+   * just links to the platforms.
+   */
+  whenDirectBooking?: { question: string; answer: string };
 }
 
 export interface Contact {

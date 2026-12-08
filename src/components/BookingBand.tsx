@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { formatList } from "@/lib/format";
 
 import { buttonClasses } from "./button";
@@ -25,7 +26,9 @@ export function BookingBand() {
           Ready to stay?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
-          Check dates and prices on {platforms}.
+          {directBooking
+            ? `Check dates and prices and book directly with us, or on ${platforms}.`
+            : `Check dates and prices on ${platforms}.`}
         </p>
         <Link href={bookHref} className={buttonClasses("primary", "mt-8")}>
           Book your stay

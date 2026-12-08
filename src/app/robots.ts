@@ -9,7 +9,12 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      // Booking steps, guests' own bookings, the owner's admin and the API.
+      disallow: ["/book/checkout", "/booking", "/admin", "/api/"],
+    },
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

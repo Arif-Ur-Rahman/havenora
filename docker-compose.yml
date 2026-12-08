@@ -1,0 +1,37 @@
+# Local services for the booking API in backend/. Development only: the
+# passwords here are throwaway and every port is bound to this machine.
+#
+#   docker compose up -d mysql            # database for `uvicorn` and `pytest`
+#   docker compose --profile test up -d   # also Stripe's mock server, for the Stripe tests
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: havenora
+      MYSQL_USER: havenora
+      MYSQL_PASSWORD: havenora
+      MYSQL_ROOT_PASSWORD: root
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    ports:
+      # 3307, so it never clashes with a MySQL installed on the machine.
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend/docker/mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  stripe-mock:
+    image: stripe/stripe-mock:latest
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:12111:12111"
+
+volumes:
+  mysql-data:

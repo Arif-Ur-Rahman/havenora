@@ -7,7 +7,8 @@ import type { Property } from "./types";
  *
  * Rules:
  * - Suburb only. The street address never goes in this file.
- * - No prices. They change by platform and date.
+ * - No prices. Platform prices change by platform and date, and our own
+ *   prices for direct bookings are set in the booking admin, not here.
  * - `null` means the owner has not supplied it yet. All must be filled in
  *   before launch.
  *
@@ -329,11 +330,21 @@ export const property: Property = {
       question: "How do I book?",
       answer:
         "Choose MadeComfy, Airbnb, Vrbo, Booking.com or Belvilla on our Book page. The platform you choose handles availability, prices and payment.",
+      whenDirectBooking: {
+        question: "How do I book?",
+        answer:
+          "Choose your dates on our Book page to see the price and book directly with us: you pay by card on a secure payment page and get your confirmation by email. If you prefer, you can book on MadeComfy, Airbnb, Vrbo, Booking.com or Belvilla instead.",
+      },
     },
     {
       question: "Why are there no prices on this site?",
       answer:
         "Prices change by platform and by date, so each platform shows its current price when you check your dates.",
+      whenDirectBooking: {
+        question: "Why is the price here different from a booking platform?",
+        answer:
+          "The calendar on our Book page shows our own price for your dates. Each platform sets its own price and adds its own fees, so the total there may differ.",
+      },
     },
     {
       question: "How does check-in work?",
@@ -363,6 +374,11 @@ export const property: Property = {
       question: "What is the cancellation policy?",
       answer:
         "It depends on the platform you book with, so please check its policy before booking. MadeComfy offers free cancellation up to 48 hours before check-in (conditions apply).",
+      whenDirectBooking: {
+        question: "What is the cancellation policy?",
+        answer:
+          "When you book directly with us, the cancellation terms are shown before you pay and in your confirmation email, and you can cancel from the link in that email. A booking made on a platform follows that platform's policy, so please check it before booking.",
+      },
     },
   ],
 

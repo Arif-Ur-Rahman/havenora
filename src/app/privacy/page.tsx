@@ -4,11 +4,16 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { privacyHref } from "@/components/navigation";
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { formatList } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
-/** Change this whenever the policy below changes. */
-const lastUpdated = "7 December 2026";
+/**
+ * Change this whenever the policy below changes. The second date applies
+ * once direct booking is switched on, which adds the "Booking with us"
+ * section: set it to the day that happens.
+ */
+const lastUpdated = directBooking ? "8 December 2026" : "7 December 2026";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
@@ -32,15 +37,47 @@ export default function PrivacyPage() {
 
       <div className="page-container pb-20 sm:pb-28">
         <div className="max-w-3xl space-y-12 text-lg leading-relaxed">
-          <section aria-labelledby="no-forms">
-            <h2 id="no-forms" className="font-serif text-2xl font-semibold">
-              No forms or accounts
-            </h2>
-            <p className="mt-3 text-muted">
-              This website has no booking form, enquiry form or guest accounts.
-              It never asks for your name, contact details or payment details.
-            </p>
-          </section>
+          {directBooking ? (
+            <section aria-labelledby="direct-booking">
+              <h2
+                id="direct-booking"
+                className="font-serif text-2xl font-semibold"
+              >
+                Booking with us
+              </h2>
+              <p className="mt-3 text-muted">
+                When you book on this website we ask for your name, email
+                address and mobile number, and keep them with your dates, number
+                of guests, any message you add and the amount paid. We use them
+                only to confirm and manage your booking, to send you the address
+                and arrival instructions, and to contact you about your stay. We
+                do not use them for marketing or pass them to anyone else,
+                except as described here.
+              </p>
+              <p className="mt-3 text-muted">
+                You pay on a page run by our payment provider, which handles
+                your card details under its own privacy policy. We never see or
+                store your card number. We keep booking records for as long as
+                tax and consumer law require.
+              </p>
+              <p className="mt-3 text-muted">
+                Your confirmation email has a private link to view or cancel
+                your booking. Anyone with the link can do the same, so please do
+                not share it. There are no guest accounts or passwords.
+              </p>
+            </section>
+          ) : (
+            <section aria-labelledby="no-forms">
+              <h2 id="no-forms" className="font-serif text-2xl font-semibold">
+                No forms or accounts
+              </h2>
+              <p className="mt-3 text-muted">
+                This website has no booking form, enquiry form or guest
+                accounts. It never asks for your name, contact details or
+                payment details.
+              </p>
+            </section>
+          )}
 
           <section aria-labelledby="analytics">
             <h2 id="analytics" className="font-serif text-2xl font-semibold">
@@ -65,9 +102,9 @@ export default function PrivacyPage() {
               Booking platforms
             </h2>
             <p className="mt-3 text-muted">
-              When you select a booking button you leave this site for{" "}
-              {platforms}. The platform you choose handles your booking, payment
-              and personal details under its own privacy policy.
+              When you select a booking platform’s button you leave this site
+              for {platforms}. The platform you choose handles your booking,
+              payment and personal details under its own privacy policy.
             </p>
           </section>
 

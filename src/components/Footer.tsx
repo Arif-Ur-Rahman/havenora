@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { whatsappUrl } from "@/lib/format";
 
 import { bookHref, navLinks, privacyHref } from "./navigation";
@@ -137,7 +138,11 @@ export function Footer() {
               Privacy
             </Link>
           </p>
-          <p>Prices and availability are set by each booking platform.</p>
+          <p>
+            {directBooking
+              ? "Each booking platform sets its own prices and availability."
+              : "Prices and availability are set by each booking platform."}
+          </p>
         </div>
       </div>
     </footer>

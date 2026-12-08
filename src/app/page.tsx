@@ -9,7 +9,10 @@ import { NearbyList } from "@/components/NearbyList";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SectionHeading } from "@/components/SectionHeading";
 import { featuredPhotos, gallery, heroPhoto } from "@/content/photos";
+import { buttonClasses } from "@/components/button";
+import { bookHref } from "@/components/navigation";
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { formatList } from "@/lib/format";
 import { pageMetadata, vacationRentalJsonLd } from "@/lib/seo";
 
@@ -85,9 +88,22 @@ export default function HomePage() {
           <SectionHeading
             id="book-title"
             eyebrow="Book your stay"
-            title="Book on the platform you prefer"
-            intro={`${property.name} is listed on ${platforms}. Each one shows its own prices and availability for your dates.`}
+            title={
+              directBooking
+                ? "Book direct, or on the platform you prefer"
+                : "Book on the platform you prefer"
+            }
+            intro={
+              directBooking
+                ? `Check our calendar and book ${property.name} directly with us. It is also listed on ${platforms}, each with its own prices and availability.`
+                : `${property.name} is listed on ${platforms}. Each one shows its own prices and availability for your dates.`
+            }
           />
+          {directBooking && (
+            <Link href={bookHref} className={buttonClasses("primary", "mt-8")}>
+              Check dates and book direct
+            </Link>
+          )}
           <div className="mt-10">
             <BookingCards />
           </div>

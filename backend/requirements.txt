@@ -1,0 +1,14 @@
+# Runtime dependencies of the booking API, pinned to the versions it is
+# tested with. Upgrade one at a time and run the tests.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+pymysql[rsa]==1.2.4
+pydantic[email]==2.14.4
+pydantic-settings==2.16.4
+pyjwt==2.15.1
+argon2-cffi==25.1.0
+stripe==17.1.0
+httpx2==2.18.1
+icalendar==7.3.3

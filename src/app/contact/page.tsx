@@ -4,6 +4,7 @@ import { BookingBand } from "@/components/BookingBand";
 import { PageHeader } from "@/components/PageHeader";
 import { photos } from "@/content/photos";
 import { property } from "@/content/property";
+import { directBooking } from "@/lib/booking/config";
 import { whatsappUrl } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,7 +53,11 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"
-        intro="Have a question about the home before you book? Send us an email or a WhatsApp message. If you have already booked, please message us through the platform you booked with, so your booking details are on hand."
+        intro={
+          directBooking
+            ? "Have a question about the home before you book? Send us an email or a WhatsApp message. If you booked directly with us, reply to your confirmation email. If you booked on a platform, please message us through it, so your booking details are on hand."
+            : "Have a question about the home before you book? Send us an email or a WhatsApp message. If you have already booked, please message us through the platform you booked with, so your booking details are on hand."
+        }
       />
 
       <section aria-label="Ways to contact us" className="page-container">

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The booking API is Python, checked with ruff (see backend/README.md).
+    "backend/**",
   ]),
 ]);
 
