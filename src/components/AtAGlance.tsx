@@ -3,7 +3,7 @@ import { property } from "@/content/property";
 /** Guests, bedrooms, bathrooms and living areas as four large figures. */
 export function AtAGlance() {
   const facts = [
-    { value: property.guests, label: "Guests" },
+    { value: property.guests, label: "Guests", note: property.guestsNote },
     {
       value: property.bedrooms,
       label: "Bedrooms",

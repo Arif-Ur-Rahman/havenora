@@ -91,7 +91,7 @@ export default function TheHomePage() {
             id="sleeping-title"
             eyebrow="Sleeping"
             title="Sleeping arrangements"
-            intro={`Beds for up to ${property.guests} guests.`}
+            intro={property.sleepingSummary}
           />
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {property.sleeping.map((space) => (
