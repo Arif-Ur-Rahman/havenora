@@ -26,7 +26,7 @@ const notes = [
   },
   {
     term: "Parking",
-    detail: "A secure single-car garage and driveway parking at the home.",
+    detail: property.parking,
   },
   {
     term: "Travel times",

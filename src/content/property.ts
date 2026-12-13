@@ -1,6 +1,12 @@
 import { photos } from "./photos";
 import type { Property } from "./types";
 
+// Each used in more than one place below.
+const parking =
+  "Parking for one car inside the garage, a drive-through, and plenty of free off-road parking.";
+const sleepingSummary =
+  "Up to 8 guests. The three bedrooms have spacious beds that sleep 6, two in each, and the queen sofa bed in the second living area sleeps 2 more if needed.";
+
 /**
  * Every property detail the site shows. Change a fact here and every page
  * updates.
@@ -19,17 +25,22 @@ export const property: Property = {
   listingTitle: "Spacious 4-Bed Retreat with 2 Living Areas",
   tagline: "A spacious, single-level retreat in Melbourne's west",
   summary:
-    "A brand-new, single-level home in Mambourin with two living areas, a dual-desk home office and a private alfresco. Sleeps 8, with keyless self check-in and garage parking.",
+    "A brand-new, single-level home in Mambourin: three bedrooms, a fourth turned into a two-desk home office, two living areas and a private alfresco. Sleeps up to 8, with plenty of free parking.",
   description:
     "Step into a light-filled, single-level home where thoughtful design meets easy everyday living. Warm timber floors, stylish furnishings and generous open spaces make it feel inviting from the moment you arrive. Gather in the main lounge, retreat to the second living area for games and downtime, or step outside to the private alfresco. With ducted heating and cooling, a fully equipped kitchen and keyless self check-in, everything is in place for a relaxing stay with the comforts of home.",
 
   guests: 8,
-  // Real bedrooms. The fourth room is the dual-desk home office, which is
-  // why the platforms list the home as a 4-bed.
+  guestsNote: "6 in the bedrooms, plus a sofa bed for 2",
+  sleepingSummary,
+  // Real bedrooms. The fourth bedroom was turned into the home office, which
+  // is why the platforms list the home as a 4-bed. Wherever the site gives
+  // the bedroom count, it also mentions the office.
   bedrooms: 3,
-  bedroomsNote: "plus a dual-desk home office",
+  bedroomsNote:
+    "plus a fourth turned into a home office with two desks and fast internet",
   bathrooms: 2,
   livingAreas: 2,
+  parking,
 
   location: {
     suburb: "Mambourin",
@@ -48,7 +59,7 @@ export const property: Property = {
     },
     {
       title: "Dual-desk home office",
-      text: "A dedicated office with two workstations and fast NBN Wi-Fi.",
+      text: "The fourth bedroom, turned into a dedicated office with two desks and fast NBN internet.",
     },
     {
       title: "Private alfresco",
@@ -64,7 +75,7 @@ export const property: Property = {
     },
     {
       title: "Easy arrival",
-      text: "Keyless self check-in, a secure garage and driveway parking.",
+      text: "Keyless self check-in, a garage and plenty of free off-road parking.",
     },
   ],
 
@@ -72,7 +83,7 @@ export const property: Property = {
     { room: "Master bedroom", bed: "Queen bed", sleeps: 2 },
     { room: "Bedroom 2", bed: "Double bed", sleeps: 2 },
     { room: "Bedroom 3", bed: "Double bed", sleeps: 2 },
-    { room: "Bedroom 4", bed: "Dual-desk home office, no bed", sleeps: 0 },
+    { room: "Bedroom 4", bed: "Home office with two desks, no bed", sleeps: 0 },
     { room: "Second living area", bed: "Queen sofa bed", sleeps: 2 },
   ],
   sleepingNotes: [
@@ -135,7 +146,7 @@ export const property: Property = {
       id: "home-office",
       name: "Home office",
       description:
-        "A dedicated office with a dual workstation, so two people can work side by side on fast NBN Wi-Fi.",
+        "The fourth bedroom, turned into a dedicated home office with two desks, so two people can work side by side on fast NBN internet.",
       photos: [photos["workspace-01"], photos["workspace-02"]],
     },
     {
@@ -153,8 +164,7 @@ export const property: Property = {
     {
       id: "outdoors-parking",
       name: "Outdoors and parking",
-      description:
-        "A covered alfresco with outdoor dining looks over a private lawn. Out front there is a secure single-car garage and driveway parking.",
+      description: `A covered alfresco with outdoor dining looks over a private lawn. ${parking}`,
       photos: [
         photos["outside-04"],
         photos["outside-03"],
@@ -176,7 +186,7 @@ export const property: Property = {
         "Private covered alfresco with outdoor furniture",
         "Alfresco access from the living room and master bedroom",
         "Digital keyless entry and self check-in",
-        "Secure single-car garage and driveway parking",
+        "Single-car garage, a drive-through and plenty of free off-road parking",
         "External security cameras and video doorbell",
         "Carbon monoxide detector",
       ],
@@ -220,7 +230,7 @@ export const property: Property = {
       id: "work",
       title: "Work and connectivity",
       items: [
-        "Home office with a dual workstation",
+        "Dedicated home office with two desks",
         "High-speed NBN internet",
         "Commercial-grade Wi-Fi, including outdoors",
         "Extra power boards for charging devices",
@@ -311,19 +321,26 @@ export const property: Property = {
     checkIn: null,
     checkOut: null,
     maxGuests: 8,
+    // The owner says the home is pet friendly, but MadeComfy has to confirm
+    // it first. Leave this null until they do: the site then says "To be
+    // confirmed" rather than promising guests they can bring a pet.
     pets: null,
-    smoking: null,
-    parties: null,
+    smoking: "Smoke-free inside the house. Smoking outdoors is fine.",
+    parties: "Not allowed.",
     other: [],
   },
 
-  // Drafted from the listing and the prospectus. The owner should review
-  // them and add answers on check-in times, pets, smoking and parties.
+  // Drafted from the listing and the prospectus, with the owner's answers on
+  // parking and guests. Still to come: check-in times and pets.
   faqs: [
     {
       question: "Where is Havenora?",
       answer:
         "In Mambourin, VIC 3024, in Melbourne's west. We share the exact address with guests once they have booked.",
+    },
+    {
+      question: "How does the home sleep 8?",
+      answer: sleepingSummary,
     },
     {
       question: "How do I book?",
@@ -342,7 +359,7 @@ export const property: Property = {
     },
     {
       question: "Is there parking?",
-      answer: "Yes. There is a secure single-car garage and driveway parking.",
+      answer: `Yes. ${parking}`,
     },
     {
       question: "Is there Wi-Fi?",
@@ -352,7 +369,7 @@ export const property: Property = {
     {
       question: "Can I work from the home?",
       answer:
-        "Yes. The home office has a dual workstation for two people, with extra power boards and fast Wi-Fi.",
+        "Yes. The fourth bedroom is a dedicated home office with two desks, extra power boards and fast NBN internet.",
     },
     {
       question: "Is the home accessible?",
@@ -371,6 +388,13 @@ export const property: Property = {
     whatsapp: "+61 433 314 875",
     facebook: "https://www.facebook.com/profile.php?id=61596846232886",
     instagram: null,
+    // Shown on the Contact page for now, at the owner's request. The phone
+    // number is the one on MadeComfy's own website.
+    manager: {
+      name: "MadeComfy",
+      phone: "1800 526 133",
+      website: "https://www.madecomfy.com.au",
+    },
   },
 
   // Added once the final reels are chosen and compressed into public/reels/.

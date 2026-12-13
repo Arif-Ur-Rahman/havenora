@@ -111,12 +111,23 @@ export interface Faq {
   answer: string;
 }
 
+/** The company that manages the home for the owner. */
+export interface PropertyManager {
+  name: string;
+  /** As the company writes it, for example "1800 526 133". */
+  phone: string;
+  /** Full address, for example "https://www.example.com.au". */
+  website: string;
+}
+
 export interface Contact {
   email: string | null;
   /** WhatsApp number in international form, for example "+61 400 000 000". */
   whatsapp: string | null;
   facebook: string | null;
   instagram: string | null;
+  /** Shown on the Contact page alongside the owner's own details. */
+  manager: PropertyManager | null;
 }
 
 export interface Reel {
@@ -139,11 +150,17 @@ export interface Property {
   /** Longer introduction for The Home page. */
   description: string;
   guests: number;
+  /** Shown under the guest count, for example "6 in the bedrooms". */
+  guestsNote: string | null;
+  /** How the beds add up to the guest count, in a sentence or two. */
+  sleepingSummary: string;
   bedrooms: number;
   /** Shown under the bedroom count, for example "plus a home office". */
   bedroomsNote: string | null;
   bathrooms: number;
   livingAreas: number;
+  /** Where guests can park, in a sentence. */
+  parking: string;
   location: Location;
   highlights: Highlight[];
   sleeping: SleepingSpace[];
