@@ -6,6 +6,9 @@ const parking =
   "Parking for one car inside the garage, a drive-through, and plenty of free off-road parking.";
 const sleepingSummary =
   "Up to 8 guests. The three bedrooms have spacious beds that sleep 6, two in each, and the queen sofa bed in the second living area sleeps 2 more if needed.";
+// MadeComfy's standard times, from its listing for the home.
+const checkIn = "3:00 pm";
+const checkOut = "10:00 am";
 
 /**
  * Every property detail the site shows. Change a fact here and every page
@@ -318,20 +321,22 @@ export const property: Property = {
   ],
 
   houseRules: {
-    checkIn: null,
-    checkOut: null,
+    checkIn,
+    checkOut,
     maxGuests: 8,
-    // The owner says the home is pet friendly, but MadeComfy has to confirm
-    // it first. Leave this null until they do: the site then says "To be
-    // confirmed" rather than promising guests they can bring a pet.
-    pets: null,
+    // MadeComfy's listing doesn't call the home pet friendly, so its house
+    // rules apply: pets only with approval, plus a $200 cleaning fee. If the
+    // listing is later marked pet friendly, say so here instead.
+    pets: "Only with approval, so please ask before you book. MadeComfy adds a $200 cleaning fee for stays with pets.",
+    // The owner's answer. MadeComfy's listing bans smoking at all times, so
+    // the owner still has to settle which rule applies.
     smoking: "Smoke-free inside the house. Smoking outdoors is fine.",
     parties: "Not allowed.",
     other: [],
   },
 
   // Drafted from the listing and the prospectus, with the owner's answers on
-  // parking and guests. Still to come: check-in times and pets.
+  // parking and guests.
   faqs: [
     {
       question: "Where is Havenora?",
@@ -354,8 +359,7 @@ export const property: Property = {
     },
     {
       question: "How does check-in work?",
-      answer:
-        "Check-in is self-service with a digital keyless lock. Arrival instructions are shared after you book.",
+      answer: `Check-in is from ${checkIn} and check-out is by ${checkOut}. Check-in is self-service with a digital keyless lock, and arrival instructions are shared after you book.`,
     },
     {
       question: "Is there parking?",
